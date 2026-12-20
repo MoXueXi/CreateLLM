@@ -24,6 +24,8 @@ import torch.nn.functional as F
 from SelfAttention_v1 import SelfAttention_v1
 import torch.nn as nn
 
+from TransformerBlock import TransformerBlock
+
 # #1、文本预处理
 # # print(version("tiktoken"))
 # # 读取文件内容
@@ -460,7 +462,13 @@ GPT_CONFIG_124M = {
 # # print(model.layers[0].bias)
 # print(logits)
 
-feed_forward = FeedForward(GPT_CONFIG_124M)
+# feed_forward = FeedForward(GPT_CONFIG_124M)
+# batch_example = torch.rand(2, 3, GPT_CONFIG_124M["emb_dim"])
+# out = feed_forward(batch_example)
+# print( "out:", out.shape)
+
 batch_example = torch.rand(2, 3, GPT_CONFIG_124M["emb_dim"])
-out = feed_forward(batch_example)
+transformer_block = TransformerBlock(GPT_CONFIG_124M)
+out = transformer_block(batch_example)
+print(batch_example.shape)
 print( "out:", out.shape)
