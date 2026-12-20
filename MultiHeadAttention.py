@@ -52,10 +52,11 @@ class MultiHeadAttention(nn.Module):
         keys = keys.transpose(1, 2)
         values = values.transpose(1, 2)
         queries = queries.transpose(1, 2)
+        dk = keys.shape[-1]
         attn_scores = queries @ keys.transpose(2, 3)
         mask_bool = self.mask.bool()[:num_tokens, :num_tokens]
         attn_scores = torch.masked_fill(attn_scores, mask_bool, -torch.inf)
-        attn_weights = torch.softmax(attn_scores  / keys.shape[-1]**0.5, dim=-1)
+        attn_weights = torch.softmax(attn_scores  / dk**0.5, dim=-1)
         attn_weights = self.dropout(attn_weights)
         context_vec = attn_weights @ values
         context_vec = context_vec.transpose(1, 2)# 恢复token维度在前

@@ -23,9 +23,10 @@ class CausalAttention(nn.Module):
         keys = self.W_key(x)
         values = self.W_value(x)
         queries = self.W_query(x)
+        dk = keys.shape[-1]
         attn_scores = queries @ keys.transpose(1, 2)
         attn_scores = torch.masked_fill(attn_scores, self.mask.bool()[:num_tokens, :num_tokens], -torch.inf)
-        attn_weights = torch.softmax(attn_scores / keys.shape[-1]**0.5, dim=-1)
+        attn_weights = torch.softmax(attn_scores / dk**0.5, dim=-1)
         attn_weights = self.dropout(attn_weights)
         context_vec = attn_weights @ values
         return context_vec
