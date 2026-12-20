@@ -36,6 +36,8 @@ class DummyTransformerBlock(nn.Module):
         return x
     
 # 层归一化
+#层归一化的主要思想是调整神经网络层的激活（输出）​，使其均值为0且方差（单位方差）为1。
+# 这种调整有助于加速权重的有效收敛，并确保训练过程的一致性和可靠性。
 class LayerNorm(nn.Module):
     def __init__(self, emb_dim):
         super().__init__()
