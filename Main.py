@@ -11,6 +11,7 @@ from DummyGPTModel import DummyGPTModel
 from DummyGPTModel import LayerNorm
 
 from GPTDatasetV1 import GPTDatasetV1
+from GPTModel import GPTModel
 from MultiHeadAttention import MultiHeadAttention
 from MultiHeadAttentionWrapper import MultiHeadAttentionWrapper
 from NeuralNetwork import FeedForward, NeuralNetwork
@@ -25,6 +26,7 @@ from SelfAttention_v1 import SelfAttention_v1
 import torch.nn as nn
 
 from TransformerBlock import TransformerBlock
+from GenerateTextSimple import generate_text_simple
 
 # #1、文本预处理
 # # print(version("tiktoken"))
@@ -467,8 +469,30 @@ GPT_CONFIG_124M = {
 # out = feed_forward(batch_example)
 # print( "out:", out.shape)
 
-batch_example = torch.rand(2, 3, GPT_CONFIG_124M["emb_dim"])
-transformer_block = TransformerBlock(GPT_CONFIG_124M)
-out = transformer_block(batch_example)
-print(batch_example.shape)
-print( "out:", out.shape)
+# batch_example = torch.rand(2, 3, GPT_CONFIG_124M["emb_dim"])
+# transformer_block = TransformerBlock(GPT_CONFIG_124M)
+# out = transformer_block(batch_example)
+# print(batch_example.shape)
+# print( "out:", out.shape)
+
+# batch_example = torch.randint(0, GPT_CONFIG_124M["vocab_size"], (2, 4))
+model = GPTModel(GPT_CONFIG_124M)
+# out = model(batch_example)
+# # print("Input batch:\n", batch_example)
+# # print("\nOutput shape:", out.shape)
+# # print(out)
+
+# total_params = sum(p.numel() for p in model.parameters())
+# print(f"Total number of parameters: {total_params:,}")
+
+str = "Hello, I am"
+tokenizer = tiktoken.get_encoding("gpt2")
+idx = tokenizer.encode(str)
+idx_tensor = torch.tensor(idx).unsqueeze(0)#`unsqueeze(dim)` 的作用是 在指定位置插入一个大小为 1 的新维度 ，不改变数据本身，只改变形状（shape）。
+model.eval()
+out = generate_text_simple(model, idx_tensor, 6, GPT_CONFIG_124M["context_length"])
+print("out:", out)
+print("len(out):", len(out[0]))
+final_out = out.squeeze(0).tolist()
+pred_str = tokenizer.decode(final_out)
+print("pred_str:", pred_str)
