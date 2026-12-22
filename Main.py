@@ -27,6 +27,7 @@ import torch.nn as nn
 
 from TransformerBlock import TransformerBlock
 from GenerateTextSimple import generate_text_simple
+from Main_5 import main_5
 
 # #1、文本预处理
 # # print(version("tiktoken"))
@@ -485,14 +486,17 @@ model = GPTModel(GPT_CONFIG_124M)
 # total_params = sum(p.numel() for p in model.parameters())
 # print(f"Total number of parameters: {total_params:,}")
 
-str = "Hello, I am"
-tokenizer = tiktoken.get_encoding("gpt2")
-idx = tokenizer.encode(str)
-idx_tensor = torch.tensor(idx).unsqueeze(0)#`unsqueeze(dim)` 的作用是 在指定位置插入一个大小为 1 的新维度 ，不改变数据本身，只改变形状（shape）。
-model.eval()
-out = generate_text_simple(model, idx_tensor, 6, GPT_CONFIG_124M["context_length"])
-print("out:", out)
-print("len(out):", len(out[0]))
-final_out = out.squeeze(0).tolist()
-pred_str = tokenizer.decode(final_out)
-print("pred_str:", pred_str)
+# str = "Hello, I am"
+# tokenizer = tiktoken.get_encoding("gpt2")
+# idx = tokenizer.encode(str)
+# idx_tensor = torch.tensor(idx).unsqueeze(0)#`unsqueeze(dim)` 的作用是 在指定位置插入一个大小为 1 的新维度 ，不改变数据本身，只改变形状（shape）。
+# model.eval()
+# out = generate_text_simple(model, idx_tensor, 6, GPT_CONFIG_124M["context_length"])
+# print("out:", out)
+# print("len(out):", len(out[0]))
+# final_out = out.squeeze(0).tolist()
+# pred_str = tokenizer.decode(final_out)
+# print("pred_str:", pred_str)
+
+
+main_5()
